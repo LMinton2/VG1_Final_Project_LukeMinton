@@ -2,10 +2,12 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using TMPro;
+using UnityEngine.UI;
 
 public class MenuController : MonoBehaviour
 {
     public static MenuController instance;
+    public Button CharacterMake;
 
     void Awake()
     {
@@ -43,6 +45,13 @@ public class MenuController : MonoBehaviour
     {
         gameObject.SetActive(false);
     }
+
+    public void SetParty()
+    {
+        Character Raven = new Character(1, 1, 1, "Raven", CharacterClass.Warrior, 1, true, 100, 100, 100, 10, 10, 100, 0);
+        CharacterData.party.Add(Raven);
+    }
+    
 
     void Update()
     {

@@ -1,5 +1,6 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 
@@ -7,11 +8,14 @@ public class DoorControllerWilds : MonoBehaviour
 {
     void OnTriggerStay2D(Collider2D other)
     {
-        if(other.gameObject.GetComponent<PlayerController>())
+        if (CharacterData.party.Count > 0)
         {
-            if(Input.GetKey(KeyCode.W))
+            if (other.gameObject.GetComponent<PlayerController>())
             {
-                SceneManager.LoadScene("Wilds");
+                if (Input.GetKey(KeyCode.W))
+                {
+                    SceneManager.LoadScene("Wilds");
+                }
             }
         }
     }
