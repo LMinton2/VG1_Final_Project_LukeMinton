@@ -8,6 +8,8 @@ public class MenuController : MonoBehaviour
 {
     public static MenuController instance;
     public Button CharacterMake;
+    public TMP_Dropdown ClassSelector;
+    public int ClassIndex;
 
     void Awake()
     {
@@ -51,7 +53,16 @@ public class MenuController : MonoBehaviour
         Character Raven = new Character(1, 1, 1, "Raven", CharacterClass.Warrior, 1, true, 100, 100, 100, 10, 10, 100, 0);
         CharacterData.party.Add(Raven);
     }
+
+    public void DropdownChange() //create another function in the menu that calls this, pulls the selected value
+    {
+        ClassIndex = ClassSelector.value;
+    }
     
+    public void CreateCharacterSelectedClass()
+    {//use indexing of the CharacterClass to get the stats and get character input to get name
+        Character Raven = new Character(1, 1, 1, "Raven", (CharacterClass)ClassIndex, 1, true, 100, 100, 100, 10, 10, 100, 0);
+    }
 
     void Update()
     {

@@ -7,7 +7,6 @@ public enum CharacterClass
     Warrior, Knight, Ranger, Mage, Thief, Support, Enemy //This is a comma separated list that works similarly to a bool
 }
 
-
 public struct Character
 {
     public int id;
