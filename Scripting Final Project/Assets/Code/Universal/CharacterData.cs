@@ -1,10 +1,11 @@
 using System.Collections;
 using System.Collections.Generic;
+using System.Xml.Linq;
 using UnityEngine;
 
 public enum CharacterClass
 {
-    Warrior, Knight, Ranger, Mage, Thief, Support, Enemy //This is a comma separated list that works similarly to a bool
+    Warrior, Knight, Ranger, Mage, Thief, Cleric, Enemy //This is a comma separated list that works similarly to a bool
 }
 
 public struct Character
@@ -48,6 +49,7 @@ public struct Character
         turnOrder = neworder;
     }
 }
+
 /*
 public struct Enemy
 {
@@ -79,6 +81,7 @@ public struct Enemy
 //declare skills based on party class here
 public static class CharacterData
 {
+    public static int currentID = 0;
 
         
     //determine stats through class type multiplied by level

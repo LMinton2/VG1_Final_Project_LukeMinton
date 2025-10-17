@@ -13,6 +13,7 @@ public class TavernkeepController : MonoBehaviour
             if (Input.GetKey(KeyCode.W))
             {
                 MenuController.instance.Show();  
+                MenuController.instance.DropdownChange();
             }
         }
     }

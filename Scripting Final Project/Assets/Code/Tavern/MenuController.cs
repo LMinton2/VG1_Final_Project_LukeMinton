@@ -9,7 +9,10 @@ public class MenuController : MonoBehaviour
     public static MenuController instance;
     public Button CharacterMake;
     public TMP_Dropdown ClassSelector;
+    public TMP_Text ClassDisplay;
+    public InputField InputName;
     public int ClassIndex;
+    public TMP_Text ClassDescription;
 
     void Awake()
     {
@@ -18,11 +21,11 @@ public class MenuController : MonoBehaviour
     }
 
     public GameObject RecruitMenu;
-    public GameObject PartyMenu;
+    public GameObject CharacterCreator;
     void SwitchMenu(GameObject someMenu)
     {
         RecruitMenu.SetActive(false); //add more menus as needed for universal functionality
-        PartyMenu.SetActive(false);
+        CharacterCreator.SetActive(false);
 
         someMenu.SetActive(true); //sets specific menu to true
     }
@@ -32,9 +35,9 @@ public class MenuController : MonoBehaviour
         SwitchMenu(RecruitMenu);
     }
 
-    public void ShowPartyMenu()
+    public void ShowCharacterCreatorMenu()
     {
-        SwitchMenu(PartyMenu);
+        SwitchMenu(CharacterCreator);
     }
 
     public void Show()
@@ -57,11 +60,34 @@ public class MenuController : MonoBehaviour
     public void DropdownChange() //create another function in the menu that calls this, pulls the selected value
     {
         ClassIndex = ClassSelector.value;
+        if (ClassIndex == 0)
+        {
+            ClassDescription.text = "Warriors are a balanced class, boasting moderate strength and resiliance. They approach every fight head on, overwhelming their opponents with their strength.";
+        } else if (ClassIndex == 1)
+        {
+            ClassDescription.text = "Knights are known for their courage in the face of opposition. They focus on protecting their teammates, making up for their lack of damage with impenitrable defenses";
+        } else if (ClassIndex == 2)
+        {
+            ClassDescription.text = "Rangers are quick and efficient fighters, focusing on strategically elminating their foes from a distance. No target is ever safe from a proficient ranger.";
+        } else if (ClassIndex == 3)
+        {
+            ClassDescription.text = "Mages are expert wielders of the arcane, anihilating their foes with wide-ranging spells and debilitating debuffs. While they often have frail constitutions, their utility makes them indespensible";
+        } else if (ClassIndex == 4)
+        {
+            ClassDescription.text = "Thiefs are the masters of stealth, able to quickly execute their targets with unparalleled speed. While often outclassed in direct conflict, they excel at disrupting backline opponents.";
+        } else if (ClassIndex == 5)
+        {
+            ClassDescription.text = "Clerics are members of the holy order, focusing on sustaining and aiding their teammates with light magic and holy rituals. The buffs they give are essential to any party.";
+        }
     }
+    
     
     public void CreateCharacterSelectedClass()
     {//use indexing of the CharacterClass to get the stats and get character input to get name
-        Character Raven = new Character(1, 1, 1, "Raven", (CharacterClass)ClassIndex, 1, true, 100, 100, 100, 10, 10, 100, 0);
+        name = InputName.text;
+        //add a while statement to disable creation while name is null
+        Character Hero = new Character(CharacterData.currentID, 1, 1, name, (CharacterClass)ClassIndex, 1, true, 100, 100, 100, 10, 10, 100, 0);
+        CharacterData.currentID++;
     }
 
     void Update()
@@ -70,5 +96,7 @@ public class MenuController : MonoBehaviour
         {
             this.Hide();
         }
+
+        ClassDisplay.GetComponent<TextMeshProUGUI>().text = "Class: " + (CharacterClass)ClassIndex;
     }
 }
