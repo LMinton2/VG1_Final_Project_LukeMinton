@@ -10,7 +10,7 @@ public class MenuController : MonoBehaviour
     public Button CharacterMake;
     public TMP_Dropdown ClassSelector;
     public TMP_Text ClassDisplay;
-    public InputField InputName;
+    public TMP_InputField InputName;
     public int ClassIndex;
     public TMP_Text ClassDescription;
 
@@ -51,12 +51,6 @@ public class MenuController : MonoBehaviour
         gameObject.SetActive(false);
     }
 
-    public void SetParty()
-    {
-        Character Raven = new Character(1, 1, 1, "Raven", CharacterClass.Warrior, 1, true, 100, 100, 100, 10, 10, 100, 0);
-        CharacterData.party.Add(Raven);
-    }
-
     public void DropdownChange() //create another function in the menu that calls this, pulls the selected value
     {
         ClassIndex = ClassSelector.value;
@@ -86,8 +80,30 @@ public class MenuController : MonoBehaviour
     {//use indexing of the CharacterClass to get the stats and get character input to get name
         name = InputName.text;
         //add a while statement to disable creation while name is null
-        Character Hero = new Character(CharacterData.currentID, 1, 1, name, (CharacterClass)ClassIndex, 1, true, 100, 100, 100, 10, 10, 100, 0);
+        Character Hero = new Character(CharacterData.currentID, CharacterData.party.Count, 1, name, (CharacterClass)ClassIndex, 1, true,
+            CharacterData.healthMult[ClassIndex], CharacterData.attackMult[ClassIndex], CharacterData.accuracyMult[ClassIndex],
+            CharacterData.dodgeMult[ClassIndex], CharacterData.critMult[ClassIndex], CharacterData.speedByClass[ClassIndex], 0);
         CharacterData.currentID++;
+
+        if(CharacterData.party.Count < 4)
+        {
+            Hero.position = CharacterData.party.Count;
+            CharacterData.party.Add(Hero);
+        } else {
+            CharacterData.storage.Add(Hero);
+        }
+        for (int i = 0; i < CharacterData.party.Count; i++)
+        {
+            Debug.Log(CharacterData.party[i].name
+            + "\n " + CharacterData.party[i].characterclass.ToString()
+            + "\n Level: " + CharacterData.party[i].level.ToString()
+            + "\n Health: " + CharacterData.party[i].health.ToString()
+            + "\n Attack: " + CharacterData.party[i].attack.ToString()
+            + "\n Accuracy: " + CharacterData.party[i].accuracy.ToString()
+            + "\n Crit: " + CharacterData.party[i].crit.ToString()
+            + "\n Dodge: " + CharacterData.party[i].dodge.ToString()
+            + "\n Speed: " + CharacterData.party[i].speed.ToString());
+        }
     }
 
     void Update()

@@ -1,4 +1,4 @@
-using System.Collections;
+﻿using System.Collections;
 using System.Collections.Generic;
 using TMPro;
 using Unity.VisualScripting.Antlr3.Runtime.Misc;
@@ -14,6 +14,9 @@ public class CombatMenu : MonoBehaviour
     public TextMeshProUGUI CharacterStats;
     public TextMeshProUGUI EnemyStats;
     public Button Player;
+    public Button Player2;
+    public Button Player3;
+    public Button Player4;
     public Button Enemy;
 
     public GameObject MainCombat;
@@ -21,23 +24,29 @@ public class CombatMenu : MonoBehaviour
     public TextMeshProUGUI EndText;
 
     public bool turn;
-    List<Character> combat = new List<Character>();
+    public bool skillAccessible;
+    public List<Character> combat = new List<Character>();
+    public Character first;
+    public Character second;
+    public Character third;
+    public Character fourth;
 
-    Character Raven = CharacterData.party[0];
+    
+    int activeSkill = -1;
 
-    int activeSkill;
-
-    Character Benj = new Character(1, 1, 1, "BenjPress", CharacterClass.Enemy, 1, true, 250, 100, 100, 10, 10, 95, 0);
+    Character Benj = new Character(-1, 8, 1, "BenjPress", CharacterClass.Enemy, 1, true, 250, 100, 100, 10, 10, 95, 0);
     void Awake()
     {
         instance = this;
         EndMenu.SetActive(false);
+        Player.gameObject.SetActive(false);
+        Player2.gameObject.SetActive(false);
+        Player3.gameObject.SetActive(false);
+        Player4.gameObject.SetActive(false);
         turn = false;
-        FillData();
-        FillDataEnemy();
+        skillAccessible = false;
 
-        combat.Add(Raven); //make a function to initialize combat based on looping through party and enemy
-        combat.Add(Benj);
+        UpdateCast();
 
         combat = combat.OrderByDescending(combat => combat.speed).ToList();
         StartCoroutine(CombatStart());
@@ -45,18 +54,54 @@ public class CombatMenu : MonoBehaviour
 
     public GameObject Character1;
    
-    public void FillData()
+    public void UpdateCast() //update the stats of each character on initialization
     {
-        CharacterStats.GetComponent<TextMeshProUGUI>().text = 
-            Raven.name
-            + "\n " + Raven.characterclass.ToString()
-            + "\n Level: " + Raven.level.ToString()
-            + "\n Health: " + Raven.health.ToString()
-            + "\n Attack: " + Raven.attack.ToString()
-            + "\n Accuracy: " + Raven.accuracy.ToString()
-            + "\n Crit: " + Raven.crit.ToString()
-            + "\n Dodge: " + Raven.dodge.ToString()
-            + "\n Speed: " + Raven.speed.ToString();
+        for (int i = 0; i < CharacterData.party.Count; i++) //make a function to initialize combat based on looping through party and enemy
+        {
+            combat.Add(CharacterData.party[i]);
+        }
+        combat.Add(Benj);
+
+        if (CharacterData.party.Count > 0)
+        {
+            Player.gameObject.SetActive(true);
+        }
+        if (CharacterData.party.Count > 1)
+        {
+            Player2.gameObject.SetActive(true);
+        }
+        if (CharacterData.party.Count > 2)
+        {
+            Player3.gameObject.SetActive(true);
+        }
+        if (CharacterData.party.Count > 3)
+        {
+            Player4.gameObject.SetActive(true);
+        }
+
+        for (int i = 0; i < combat.Count; i++)
+        {
+            Character temp = combat[i];
+            temp.attack *= 100;
+            temp.health *= 100; 
+            combat[i] = temp;
+        }
+    }
+    public void FillData(Character actor)
+    {
+        if (actor.characterclass != CharacterClass.Enemy)
+        {
+            CharacterStats.GetComponent<TextMeshProUGUI>().text =
+                actor.name
+                + "\n " + actor.characterclass.ToString()
+                + "\n Level: " + actor.level.ToString()
+                + "\n Health: " + actor.health.ToString()
+                + "\n Attack: " + actor.attack.ToString()
+                + "\n Accuracy: " + actor.accuracy.ToString()
+                + "\n Crit: " + actor.crit.ToString()
+                + "\n Dodge: " + actor.dodge.ToString()
+                + "\n Speed: " + actor.speed.ToString();
+        }
     }
 
     public void FillDataEnemy()
@@ -85,75 +130,255 @@ public class CombatMenu : MonoBehaviour
 
     public void SetActiveSkill1()
     {
-        activeSkill = 0;
+        if (skillAccessible)
+        {   
+            activeSkill = 0;
+            UpdateTargetButtons();
+        }
         //once class specific info is filled, indexing skills list should be easy?
         //just declare index int here and adjust with each button
     }
 
     public void SetActiveSkill2()
     {
-        activeSkill = 1;
+        if (skillAccessible)
+        {   
+            activeSkill = 1;
+            UpdateTargetButtons();
+        }
     }
 
     public void SetActiveSkill3()
     {
-        activeSkill = 2;
+        if (skillAccessible)
+        {   
+            activeSkill = 2;
+            UpdateTargetButtons();
+        }
     }
 
-    public void Attack()
+    public void UpdateTargetButtons()
     {
-        if (Raven.characterclass == CharacterClass.Warrior)
-        {
-            Benj.health -= (int)(Raven.attack * CharacterData.warriorSkills[activeSkill]);
-            print((Raven.attack * CharacterData.warriorSkills[activeSkill]));
-        }
         Enemy.interactable = false;
+        Player.interactable = false;
+        Player2.interactable = false;
+        Player3.interactable = false;
+        Player4.interactable = false;
+
+        Skill currentSkill = CharacterData.SkillsByClass[actor.characterclass][activeSkill];
+
+        if (currentSkill.targetEnemy)
+        {
+            // enable enemy buttons for targeting
+            Enemy.interactable = true;
+        }
+        else
+        {
+            // enable ally buttons for targeting
+            Player.interactable = true;
+            Player2.interactable = true;
+            Player3.interactable = true;
+            Player4.interactable = true;
+        }
+    }
+
+    public void TargetSelected(int targetIndex)
+    {
+        Skill skill = CharacterData.SkillsByClass[actor.characterclass][activeSkill];
+
+        if (skill.targetEnemy)
+        {
+            // Enemy target (e.g. index 4 for Benj)
+            Benj.health -= skill.damageMult * actor.attack; //integrate level ups later
+            if (Benj.health <= 0)
+            {
+                Benj.health = 0;
+                Benj.alive = false;
+            }
+        }
+        else
+        {
+            // Ally target (index 0–3)
+            if (targetIndex < CharacterData.party.Count)
+            {
+                for (int i = 0; i < combat.Count; i++) {
+                    Character target = combat[i];
+                    if (target.position == targetIndex)
+                    {
+                        double healAmount = skill.damageMult * actor.attack;
+                        target.health += healAmount;
+                        if (target.health > CharacterData.healthMult[(int)target.characterclass] * 100)
+                        {
+                            target.health = CharacterData.healthMult[(int)target.characterclass] * 100;
+                        }
+                        combat[i] = target;
+                    }
+                }
+            }
+        }
+
+        // disable all buttons again
+        Enemy.interactable = false;
+        Player.interactable = false;
+        Player2.interactable = false;
+        Player3.interactable = false;
+        Player4.interactable = false;
+
+        // refresh UI
+        FillData(actor);
+        FillDataEnemy();
+
+        // tell the coroutine the player is done
         turn = true;
     }
+
+
+    int GetTargetIndex()
+    {
+        int index = -1;
+        int minPos = int.MaxValue;
+        for (int i = 0; i < combat.Count; i++)
+        {
+            if (combat[i].characterclass != CharacterClass.Enemy && combat[i].alive)
+            {
+                if (combat[i].position < minPos)
+                {
+                    minPos = combat[i].position;
+                    index = i;
+                }
+            }
+        }
+        return index;
+    }
+    public bool PartyAlive()
+    {
+        for (int i = 0; i<CharacterData.party.Count; i++)
+        {
+            if (CharacterData.party[i].alive)
+            {
+                return true;
+            }
+        }
+        return false;
+    }
+    public Character actor;
     IEnumerator CombatStart()
     {
-        //while loop with for loop inside to simulate combat
-        while (Raven.alive && Benj.alive)
+        // Continue until one side is dead
+        while (PartyAlive() && Benj.alive)
         {
-            //print("looping");
+            // Iterate over all characters each round
             for (int i = 0; i < combat.Count; i++)
             {
-                var actor = combat[i];
-                print(actor.name);
+                actor = combat[i];
+
+                // Skip dead characters
+                if (!actor.alive)
+                    continue;
+
+
+                // ---------- PLAYER TURN ----------
                 if (actor.characterclass != CharacterClass.Enemy)
                 {
-                    print("player turn");
-                    Enemy.interactable = true;
-                    Player.interactable = true;
+                    Debug.Log("Player turn");
+                    skillAccessible = true;
+                    // Display player stats
+                    FillData(actor);
+                    FillDataEnemy();
+
+                    // Enable targeting depending on skill
+                    yield return new WaitUntil(() => activeSkill != -1);
+
+                    UpdateTargetButtons();
+
+                    // Wait until the player selects a valid target
                     yield return new WaitUntil(() => turn == true);
-                    if (Benj.health <= 0)
+
+                    // Reset turn flag
+                    turn = false;
+                    skillAccessible = false;
+
+                    // Refresh enemy status
+                    if (!Benj.alive)
                     {
                         Benj.health = 0;
-                        Benj.alive = false;
                         FillDataEnemy();
-                        break;
+                        Debug.Log("Enemy defeated!");
+                        break; // Exit inner loop → goes to end check
                     }
-                    turn = false;
+
+                    // Update actor’s entry in combat list
+                    combat[i] = actor;
                 }
+                // ---------- ENEMY TURN ----------
                 else
                 {
-                    print("enemy turn");
+                    Debug.Log("Enemy turn");
+
+                    // Add a brief delay to simulate thinking
                     yield return new WaitForSeconds(1f);
-                    Raven.health -= 1;
-                    if (Raven.health <= 0)
+
+                    // Enemy attacks the lowest-position living ally
+                    int targetIndex = GetTargetIndex();
+                    if (targetIndex != -1)
                     {
-                        Raven.health = 0;
-                        Raven.alive = false;
-                        FillData();
-                        break;
+                        Character target = combat[targetIndex];
+                        double damage = Benj.attack * 0.10; // simple flat attack damage
+                        target.health -= damage;
+
+
+                        if (target.health <= 0)
+                        {
+                            target.health = 0;
+                            target.alive = false;
+
+                            for (int j = 0; j<CharacterData.party.Count; j++)
+                            {
+                                if (target.id == CharacterData.party[j].id)
+                                {
+                                    Character corpse = CharacterData.party[j];
+                                    corpse.alive = false;
+                                    CharacterData.party[j] = corpse;
+                                }
+                            }
+                            switch (targetIndex)
+                            {
+                                case 0:
+                                    Player.gameObject.SetActive(false); 
+                                    break;
+                                case 1:
+                                    Player2.gameObject.SetActive(false); 
+                                    break;
+                                case 2:
+                                    Player3.gameObject.SetActive(false);
+                                    break;
+                                case 3:
+                                    Player4.gameObject.SetActive(false);
+                                    break;
+                            }
+                        }
+
+                        combat[targetIndex] = target;
                     }
+
+                    FillData(actor);
+                    FillDataEnemy();
+
+                    // small pause between turns
+                    yield return new WaitForSeconds(0.5f);
                 }
-                FillData();
-                FillDataEnemy();
+
+                // ---------- CHECK COMBAT END ----------
+                if (!PartyAlive() || !Benj.alive)
+                    break;
+
+                activeSkill = -1;
+                // brief delay before next turn
                 yield return null;
             }
         }
-        print("Combat ended");
+
+        Debug.Log("Combat ended");
         End();
     }
 
@@ -161,7 +386,7 @@ public class CombatMenu : MonoBehaviour
     {
         MainCombat.SetActive(false);
         EndMenu.SetActive(true);
-        if (Raven.alive)
+        if (PartyAlive())
         {
             EndText.GetComponent<TextMeshProUGUI>().text = "Victory";
         }
@@ -173,7 +398,28 @@ public class CombatMenu : MonoBehaviour
     public void Return()
     {
         //add some code to reset player state cleanly
-        Raven.health = 100;
+        List<Character> dead = new List<Character>();
+
+        for (int i = 0; i < CharacterData.party.Count; i++)
+        {
+            if (!CharacterData.party[i].alive)
+            {
+                dead.Add(CharacterData.party[i]);
+            }
+            else
+            {
+                Character survivor = CharacterData.party[i];
+                survivor.level += 1;
+                CharacterData.party[i] = survivor;
+            }
+        }
+
+        foreach (Character c in dead)
+        {
+            CharacterData.graveyard.Add(c);
+            CharacterData.party.Remove(c);
+        }
+
         SceneManager.LoadScene("SampleScene");
     }
 }
