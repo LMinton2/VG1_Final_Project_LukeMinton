@@ -19,6 +19,10 @@ public class CombatMenu : MonoBehaviour
     public Button Player4;
     public Button Enemy;
 
+    public Button Skill1;
+    public Button Skill2;
+    public Button Skill3;
+
     public GameObject MainCombat;
     public GameObject EndMenu;
     public TextMeshProUGUI EndText;
@@ -34,7 +38,7 @@ public class CombatMenu : MonoBehaviour
     
     int activeSkill = -1;
 
-    Character Benj = new Character(-1, 8, 1, "BenjPress", CharacterClass.Enemy, 1, true, 250, 100, 100, 10, 10, 95, 0);
+    Character Benj = new Character(-1, 8, 1, "BenjPress", CharacterClass.Enemy, 1, true, 2500, 100, 100, 10, 10, 95, 0);
     void Awake()
     {
         instance = this;
@@ -58,6 +62,12 @@ public class CombatMenu : MonoBehaviour
     {
         for (int i = 0; i < CharacterData.party.Count; i++) //make a function to initialize combat based on looping through party and enemy
         {
+            for (int j = 0; j < 3; j++) // resets cooldowns
+            {
+                Skill temp = CharacterData.SkillsByClass[CharacterData.party[i].id][j];
+                temp.cooldownCounter = 0; // cooldowns are currently shared by all members of the same class
+                CharacterData.SkillsByClass[CharacterData.party[i].id][j] = temp;
+            }
             combat.Add(CharacterData.party[i]);
         }
         combat.Add(Benj);
@@ -82,8 +92,8 @@ public class CombatMenu : MonoBehaviour
         for (int i = 0; i < combat.Count; i++)
         {
             Character temp = combat[i];
-            temp.attack *= 100;
-            temp.health *= 100; 
+            temp.attack *= (100 + ((temp.level - 1) * 10));
+            temp.health *= (100 + ((temp.level - 1) * 10)); 
             combat[i] = temp;
         }
     }
@@ -142,18 +152,24 @@ public class CombatMenu : MonoBehaviour
     public void SetActiveSkill2()
     {
         if (skillAccessible)
-        {   
-            activeSkill = 1;
-            UpdateTargetButtons();
+        {
+            if (CharacterData.SkillsByClass[actor.id][1].cooldownCounter == 0)
+            {
+                activeSkill = 1;
+                UpdateTargetButtons();
+            }
         }
     }
 
     public void SetActiveSkill3()
     {
         if (skillAccessible)
-        {   
-            activeSkill = 2;
-            UpdateTargetButtons();
+        {
+            if (CharacterData.SkillsByClass[actor.id][2].cooldownCounter == 0)
+            {
+                activeSkill = 2;
+                UpdateTargetButtons();
+            }
         }
     }
 
@@ -165,7 +181,7 @@ public class CombatMenu : MonoBehaviour
         Player3.interactable = false;
         Player4.interactable = false;
 
-        Skill currentSkill = CharacterData.SkillsByClass[actor.characterclass][activeSkill];
+        Skill currentSkill = CharacterData.SkillsByClass[actor.id][activeSkill];
 
         if (currentSkill.targetEnemy)
         {
@@ -184,7 +200,7 @@ public class CombatMenu : MonoBehaviour
 
     public void TargetSelected(int targetIndex)
     {
-        Skill skill = CharacterData.SkillsByClass[actor.characterclass][activeSkill];
+        Skill skill = CharacterData.SkillsByClass[actor.id][activeSkill];
 
         if (skill.targetEnemy)
         {
@@ -217,6 +233,12 @@ public class CombatMenu : MonoBehaviour
             }
         }
 
+        if (activeSkill != 0)
+        {
+            skill.cooldownCounter = CharacterData.SkillsByClass[actor.id][activeSkill].cooldown;
+            CharacterData.SkillsByClass[actor.id][activeSkill] = skill;
+        }
+
         // disable all buttons again
         Enemy.interactable = false;
         Player.interactable = false;
@@ -232,6 +254,51 @@ public class CombatMenu : MonoBehaviour
         turn = true;
     }
 
+    void CheckCooldownButtons()
+    {
+        //just disable buttons based on cooldowns
+        if (CharacterData.SkillsByClass[actor.id][0].cooldownCounter > 0)
+        {
+            Skill1.interactable = false;
+        } else
+        {
+            Skill1.interactable = true;
+        }
+
+        if (CharacterData.SkillsByClass[actor.id][1].cooldownCounter > 0)
+        {
+            Skill2.interactable = false;
+        }
+        else
+        {
+            Skill2.interactable = true;
+        }
+
+        if (CharacterData.SkillsByClass[actor.id][2].cooldownCounter > 0)
+        {
+            Skill3.interactable = false;
+        }
+        else
+        {
+            Skill3.interactable = true;
+        }
+    }
+
+    void UpdateCooldowns()
+    {
+        for (int i = 0; i<3; i++)
+        {
+            Skill temp = CharacterData.SkillsByClass[actor.id][i];
+            temp.cooldownCounter -= 1;
+            CharacterData.SkillsByClass[actor.id][i] = temp;
+            if (CharacterData.SkillsByClass[actor.id][i].cooldownCounter < 0)
+            {
+                Skill temp2 = CharacterData.SkillsByClass[actor.id][i];
+                temp2.cooldownCounter = 0;
+                CharacterData.SkillsByClass[actor.id][i] = temp2;
+            }
+        }
+    }
 
     int GetTargetIndex()
     {
@@ -282,6 +349,7 @@ public class CombatMenu : MonoBehaviour
                 {
                     Debug.Log("Player turn");
                     skillAccessible = true;
+                    CheckCooldownButtons();
                     // Display player stats
                     FillData(actor);
                     FillDataEnemy();
@@ -307,6 +375,7 @@ public class CombatMenu : MonoBehaviour
                         break; // Exit inner loop → goes to end check
                     }
 
+                    UpdateCooldowns();
                     // Update actor’s entry in combat list
                     combat[i] = actor;
                 }

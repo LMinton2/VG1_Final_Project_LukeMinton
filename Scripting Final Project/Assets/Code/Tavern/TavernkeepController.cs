@@ -14,6 +14,7 @@ public class TavernkeepController : MonoBehaviour
             {
                 MenuController.instance.Show();  
                 MenuController.instance.DropdownChange();
+                other.gameObject.GetComponent<PlayerController>().enabled = false;
             }
         }
     }

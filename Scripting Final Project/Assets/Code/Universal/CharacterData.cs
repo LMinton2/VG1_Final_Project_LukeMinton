@@ -142,13 +142,17 @@ public static class CharacterData
         new Skill(1, "c2", CharacterClass.Cleric, 2, 0, 0.75, false, false, -1, false, -1),
         new Skill(2, "c3", CharacterClass.Cleric, 3, 0, 1.0, false, false, -1, false, -1)
     };
+
+    public static List<List<Skill>> ListofSkillLists = new List<List<Skill>> {
+        warriorSkills, knightSkills, rangerSkills, mageSkills, thiefSkills, clericSkills
+    };
     //ask about how to give skills different attributes
     //maybe make structs?
     //this would allow me to add special methods to it, controlling itself
 
-    public static Dictionary<CharacterClass, List<Skill>> SkillsByClass = new Dictionary<CharacterClass, List<Skill>>();
+    public static Dictionary<int, List<Skill>> SkillsByClass = new Dictionary<int, List<Skill>>();
 
-    static CharacterData()
+    /*static CharacterData() //create a list to store active skills based on character ID
     {
         SkillsByClass.Add(CharacterClass.Warrior, warriorSkills);
         SkillsByClass.Add(CharacterClass.Knight, knightSkills);
@@ -156,5 +160,5 @@ public static class CharacterData
         SkillsByClass.Add(CharacterClass.Mage, mageSkills);
         SkillsByClass.Add(CharacterClass.Thief, thiefSkills);
         SkillsByClass.Add(CharacterClass.Cleric, clericSkills);
-    }
+    }*/
 }

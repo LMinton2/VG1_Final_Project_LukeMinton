@@ -6,6 +6,7 @@ using UnityEngine.UI;
 
 public class MenuController : MonoBehaviour
 {
+    public GameObject Player;
     public static MenuController instance;
     public Button CharacterMake;
     public TMP_Dropdown ClassSelector;
@@ -49,6 +50,7 @@ public class MenuController : MonoBehaviour
     public void Hide()
     {
         gameObject.SetActive(false);
+        Player.gameObject.GetComponent<PlayerController>().enabled = true;
     }
 
     public void DropdownChange() //create another function in the menu that calls this, pulls the selected value
@@ -83,6 +85,14 @@ public class MenuController : MonoBehaviour
         Character Hero = new Character(CharacterData.currentID, CharacterData.party.Count, 1, name, (CharacterClass)ClassIndex, 1, true,
             CharacterData.healthMult[ClassIndex], CharacterData.attackMult[ClassIndex], CharacterData.accuracyMult[ClassIndex],
             CharacterData.dodgeMult[ClassIndex], CharacterData.critMult[ClassIndex], CharacterData.speedByClass[ClassIndex], 0);
+
+        List<Skill> clonedSkills = new List<Skill>();
+        foreach (Skill s in CharacterData.ListofSkillLists[ClassIndex])
+        {
+            clonedSkills.Add(s);
+        }
+
+        CharacterData.SkillsByClass.Add(CharacterData.currentID, clonedSkills);
         CharacterData.currentID++;
 
         if(CharacterData.party.Count < 4)
@@ -92,6 +102,7 @@ public class MenuController : MonoBehaviour
         } else {
             CharacterData.storage.Add(Hero);
         }
+
         for (int i = 0; i < CharacterData.party.Count; i++)
         {
             Debug.Log(CharacterData.party[i].name
