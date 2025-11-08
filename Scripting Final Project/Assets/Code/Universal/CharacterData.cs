@@ -88,6 +88,7 @@ public struct Skill
 public static class CharacterData
 {
     public static int currentID = 0;
+    public static int charactersAvailable = 3;
 
     public static List<double> healthMult = new List<double> {1.0, 1.3, 0.9, 0.8, 0.8, 1.1};
     public static List<double> attackMult = new List<double> {1.1, 0.8, 1.2, 1.0, 1.3, 0.8};

@@ -5,7 +5,6 @@ using UnityEngine.SceneManagement;
 
 public class TavernkeepController : MonoBehaviour
 {
-
     void OnTriggerStay2D(Collider2D other)
     {
         if (other.gameObject.GetComponent<PlayerController>())

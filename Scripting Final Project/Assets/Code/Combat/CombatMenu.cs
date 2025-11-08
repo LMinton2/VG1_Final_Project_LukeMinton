@@ -467,6 +467,7 @@ public class CombatMenu : MonoBehaviour
     public void Return()
     {
         //add some code to reset player state cleanly
+        CharacterData.charactersAvailable = 3;
         List<Character> dead = new List<Character>();
 
         for (int i = 0; i < CharacterData.party.Count; i++)

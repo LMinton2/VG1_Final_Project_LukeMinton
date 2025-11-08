@@ -14,6 +14,7 @@ public class MenuController : MonoBehaviour
     public TMP_InputField InputName;
     public int ClassIndex;
     public TMP_Text ClassDescription;
+    public TMP_Text CharAvail;
 
     void Awake()
     {
@@ -38,13 +39,20 @@ public class MenuController : MonoBehaviour
 
     public void ShowCharacterCreatorMenu()
     {
-        SwitchMenu(CharacterCreator);
+        if (CharacterData.charactersAvailable > 0)
+        {
+            SwitchMenu(CharacterCreator);
+        }
     }
 
     public void Show()
     {
         ShowRecruitMenu();
         gameObject.SetActive(true);
+        if (CharacterData.charactersAvailable <= 0)
+        {
+            CharacterMake.interactable = false;
+        }
     }
 
     public void Hide()
@@ -80,40 +88,45 @@ public class MenuController : MonoBehaviour
     
     public void CreateCharacterSelectedClass()
     {//use indexing of the CharacterClass to get the stats and get character input to get name
-        name = InputName.text;
-        //add a while statement to disable creation while name is null
-        Character Hero = new Character(CharacterData.currentID, CharacterData.party.Count, 1, name, (CharacterClass)ClassIndex, 1, true,
-            CharacterData.healthMult[ClassIndex], CharacterData.attackMult[ClassIndex], CharacterData.accuracyMult[ClassIndex],
-            CharacterData.dodgeMult[ClassIndex], CharacterData.critMult[ClassIndex], CharacterData.speedByClass[ClassIndex], 0);
+        if (CharacterData.charactersAvailable > 0) {
+            name = InputName.text;
+            //add a while statement to disable creation while name is null
+            Character Hero = new Character(CharacterData.currentID, CharacterData.party.Count, 1, name, (CharacterClass)ClassIndex, 1, true,
+                CharacterData.healthMult[ClassIndex], CharacterData.attackMult[ClassIndex], CharacterData.accuracyMult[ClassIndex],
+                CharacterData.dodgeMult[ClassIndex], CharacterData.critMult[ClassIndex], CharacterData.speedByClass[ClassIndex], 0);
 
-        List<Skill> clonedSkills = new List<Skill>();
-        foreach (Skill s in CharacterData.ListofSkillLists[ClassIndex])
-        {
-            clonedSkills.Add(s);
-        }
+            List<Skill> clonedSkills = new List<Skill>();
+            foreach (Skill s in CharacterData.ListofSkillLists[ClassIndex])
+            {
+                clonedSkills.Add(s);
+            }
 
-        CharacterData.SkillsByClass.Add(CharacterData.currentID, clonedSkills);
-        CharacterData.currentID++;
+            CharacterData.SkillsByClass.Add(CharacterData.currentID, clonedSkills);
+            CharacterData.currentID++;
 
-        if(CharacterData.party.Count < 4)
-        {
-            Hero.position = CharacterData.party.Count;
-            CharacterData.party.Add(Hero);
-        } else {
-            CharacterData.storage.Add(Hero);
-        }
+            if (CharacterData.party.Count < 4)
+            {
+                Hero.position = CharacterData.party.Count;
+                CharacterData.party.Add(Hero);
+            }
+            else
+            {
+                CharacterData.storage.Add(Hero);
+            }
 
-        for (int i = 0; i < CharacterData.party.Count; i++)
-        {
-            Debug.Log(CharacterData.party[i].name
-            + "\n " + CharacterData.party[i].characterclass.ToString()
-            + "\n Level: " + CharacterData.party[i].level.ToString()
-            + "\n Health: " + CharacterData.party[i].health.ToString()
-            + "\n Attack: " + CharacterData.party[i].attack.ToString()
-            + "\n Accuracy: " + CharacterData.party[i].accuracy.ToString()
-            + "\n Crit: " + CharacterData.party[i].crit.ToString()
-            + "\n Dodge: " + CharacterData.party[i].dodge.ToString()
-            + "\n Speed: " + CharacterData.party[i].speed.ToString());
+            for (int i = 0; i < CharacterData.party.Count; i++)
+            {
+                Debug.Log(CharacterData.party[i].name
+                + "\n " + CharacterData.party[i].characterclass.ToString()
+                + "\n Level: " + CharacterData.party[i].level.ToString()
+                + "\n Health: " + CharacterData.party[i].health.ToString()
+                + "\n Attack: " + CharacterData.party[i].attack.ToString()
+                + "\n Accuracy: " + CharacterData.party[i].accuracy.ToString()
+                + "\n Crit: " + CharacterData.party[i].crit.ToString()
+                + "\n Dodge: " + CharacterData.party[i].dodge.ToString()
+                + "\n Speed: " + CharacterData.party[i].speed.ToString());
+            }
+            CharacterData.charactersAvailable -= 1;
         }
     }
 
@@ -124,6 +137,7 @@ public class MenuController : MonoBehaviour
             this.Hide();
         }
 
+        CharAvail.text = "Heroes Available: " + CharacterData.charactersAvailable.ToString();
         ClassDisplay.GetComponent<TextMeshProUGUI>().text = "Class: " + (CharacterClass)ClassIndex;
     }
 }
