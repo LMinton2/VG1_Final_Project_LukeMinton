@@ -13,7 +13,7 @@ public class TavernkeepController : MonoBehaviour
             {
                 MenuController.instance.Show();  
                 MenuController.instance.DropdownChange();
-                other.gameObject.GetComponent<PlayerController>().enabled = false;
+                other.gameObject.GetComponent<PlayerController>().enabled = false; //will need to change this to simply pause most stuff so animations don't break, maybe?
             }
         }
     }

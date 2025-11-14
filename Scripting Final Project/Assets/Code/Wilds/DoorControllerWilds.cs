@@ -14,7 +14,7 @@ public class DoorControllerWilds : MonoBehaviour
             {
                 if (Input.GetKey(KeyCode.W))
                 {
-                    SceneManager.LoadScene("Wilds");
+                    WildsMenuController.instance.Show();
                 }
             }
         }

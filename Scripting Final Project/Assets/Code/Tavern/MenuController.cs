@@ -93,7 +93,7 @@ public class MenuController : MonoBehaviour
             //add a while statement to disable creation while name is null
             Character Hero = new Character(CharacterData.currentID, CharacterData.party.Count, 1, name, (CharacterClass)ClassIndex, 1, true,
                 CharacterData.healthMult[ClassIndex], CharacterData.attackMult[ClassIndex], CharacterData.accuracyMult[ClassIndex],
-                CharacterData.dodgeMult[ClassIndex], CharacterData.critMult[ClassIndex], CharacterData.speedByClass[ClassIndex], 0);
+                CharacterData.dodgeMult[ClassIndex], CharacterData.critMult[ClassIndex], CharacterData.speedByClass[ClassIndex], 0, new List<ActiveBuff>(), new List<ActiveBuff>());
 
             List<Skill> clonedSkills = new List<Skill>();
             foreach (Skill s in CharacterData.ListofSkillLists[ClassIndex])

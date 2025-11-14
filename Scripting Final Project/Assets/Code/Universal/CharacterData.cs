@@ -8,6 +8,14 @@ public enum CharacterClass
     Warrior, Knight, Ranger, Mage, Thief, Cleric, Enemy //This is a comma separated list that works similarly to a bool
 }
 
+public struct ActiveBuff
+{
+    public int statIndex;
+    public double amount;
+    public int turnsLeft;
+}
+
+
 public struct Character
 {
     public int id;
@@ -26,12 +34,15 @@ public struct Character
     public double crit;
     public double speed;
     public int turnOrder;
+    public List<ActiveBuff> activeBuffs;
+    public List<ActiveBuff> activeDebuffs;
 
     //public List<string> positiveAttributes; //acquired positive attributes
     //public List<string> negativeAttributes; //acquired negative attributes
 
     public Character(int newid, int newposition, int newspriteID, string newname, CharacterClass newcharacterclass, int newlevel, bool newalive,
-        double newhealth, double newattack, double newaccuracy, double newdodge, double newcrit, double newspeed, int neworder)
+        double newhealth, double newattack, double newaccuracy, double newdodge, double newcrit, double newspeed, int neworder, 
+        List<ActiveBuff> newactivebuffs, List<ActiveBuff> newactivedebuffs)
     {
         id = newid;
         position = newposition;
@@ -47,6 +58,8 @@ public struct Character
         crit = newcrit;
         speed = newspeed;
         turnOrder = neworder;
+        activeBuffs = newactivebuffs;
+        activeDebuffs = newactivedebuffs;
     }
 }
 
@@ -61,11 +74,18 @@ public struct Skill
     public bool targetEnemy;
     public bool buff;
     public int statBuffed;
+    public double buffAmount;
+    public int buffCooldown;
+    public int buffCooldownCounter;
     public bool debuff;
     public int statDebuffed;
+    public double debuffAmount;
+    public int debuffCooldown;
+    public int debuffCooldownCounter;
 
     public Skill(int id, string newname, CharacterClass newcharacterclass, int newcooldown, int newcooldownCounter, double newdamageMult, bool newtargetEnemy,
-        bool newbuff, int newstatBuffed, bool newdebuff, int newstatDebuffed)
+        bool newbuff, int newstatBuffed, double newbuffamount, int newbuffcooldown, int newbuffcooldowncounter, bool newdebuff, int newstatDebuffed, 
+        double newdebuffamount, int newdebuffcooldown, int newdebuffcooldowncounter)
     {
         skillID = id;
         name = newname;
@@ -76,8 +96,14 @@ public struct Skill
         targetEnemy = newtargetEnemy;
         buff = newbuff;
         statBuffed = newstatBuffed;
+        buffAmount = newbuffamount;
+        buffCooldown = newbuffcooldown;
+        buffCooldownCounter = newbuffcooldowncounter;
         debuff = newdebuff;
         statDebuffed = newstatDebuffed;
+        debuffAmount = newdebuffamount;
+        debuffCooldown = newdebuffcooldown;
+        debuffCooldownCounter = newdebuffcooldowncounter;
     }
 }
 
@@ -87,6 +113,10 @@ public struct Skill
 //declare skills based on party class here
 public static class CharacterData
 {
+    public static bool boss1 = false;
+    public static bool boss2 = false;
+    public static bool boss3 = false;
+
     public static int currentID = 0;
     public static int charactersAvailable = 3;
 
@@ -109,39 +139,39 @@ public static class CharacterData
 
     public static List<Skill> warriorSkills = new List<Skill>
     {
-        new Skill(0, "w1", CharacterClass.Warrior, 0, 0, 0.5, true, false, -1, false, -1),
-        new Skill(1, "w2", CharacterClass.Warrior, 2, 0, 0.75, true, false, -1, false, -1),
-        new Skill(2, "w3", CharacterClass.Warrior, 3, 0, 1.0, true, false, -1, false, -1)
+        new Skill(0, "w1", CharacterClass.Warrior, 0, 0, 0.5, true, true, 0, 35, 0, 0, false, -1, 0, 0, 0),
+        new Skill(1, "w2", CharacterClass.Warrior, 2, 0, 0.75, true, true, 0, 50, 0, 0, false, -1, 0, 0, 0),
+        new Skill(2, "w3", CharacterClass.Warrior, 3, 0, 1.0, true, true, 0, 70, 0, 0, false, -1, 0, 0, 0)
     };
     public static List<Skill> knightSkills = new List<Skill>
     {
-        new Skill(0, "k1", CharacterClass.Knight, 0, 0, 0.5, true, false, -1, false, -1),
-        new Skill(1, "k2", CharacterClass.Knight, 2, 0, 0.75, true, false, -1, false, -1),
-        new Skill(2, "k3", CharacterClass.Knight, 3, 0, 1.0, true, false, -1, false, -1)
+        new Skill(0, "k1", CharacterClass.Knight, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(1, "k2", CharacterClass.Knight, 2, 0, 0.75, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(2, "k3", CharacterClass.Knight, 4, 0, 1.0, true, true, 0, 25, 0, 0, false, -1, 0, 0, 0)
     };
     public static List<Skill> rangerSkills = new List<Skill>
     {
-        new Skill(0, "r1", CharacterClass.Ranger, 0, 0, 0.5, true, false, -1, false, -1),
-        new Skill(1, "r2", CharacterClass.Ranger, 2, 0, 0.75, true, false, -1, false, -1),
-        new Skill(2, "r3", CharacterClass.Ranger, 3, 0, 1.0, true, false, -1, false, -1)
+        new Skill(0, "r1", CharacterClass.Ranger, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(1, "r2", CharacterClass.Ranger, 3, 0, 0.75, true, false, -1, 0, 0, 0, true, 3, 0.25, 2, 0),
+        new Skill(2, "r3", CharacterClass.Ranger, 5, 0, 1.0, true, false, -1, 0, 0, 0, true, 2, 0.5, 3, 0)
     };
     public static List<Skill> mageSkills = new List<Skill>
     {
-        new Skill(0, "m1", CharacterClass.Mage, 0, 0, 0.5, true, false, -1, false, -1),
-        new Skill(1, "m2", CharacterClass.Mage, 2, 0, 0.75, true, false, -1, false, -1),
-        new Skill(2, "m3", CharacterClass.Mage, 3, 0, 1.0, true, false, -1, false, -1)
+        new Skill(0, "m1", CharacterClass.Mage, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(1, "m2", CharacterClass.Mage, 2, 0, 0.75, true, false, -1, 0, 0, 0, true, 1, 0.25, 2, 0),
+        new Skill(2, "m3", CharacterClass.Mage, 4, 0, 1.0, true, true, 1, 0.5, 3, 0, false, -1, 0, 0, 0)
     };
     public static List<Skill> thiefSkills = new List<Skill>
     {
-        new Skill(0, "t1", CharacterClass.Thief, 0, 0, 0.5, true, false, -1, false, -1),
-        new Skill(1, "t2", CharacterClass.Thief, 2, 0, 0.75, true, false, -1, false, -1),
-        new Skill(2, "t3", CharacterClass.Thief, 3, 0, 1.0, true, false, -1, false, -1)
+        new Skill(0, "t1", CharacterClass.Thief, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(1, "t2", CharacterClass.Thief, 2, 0, 0.75, true, true, 4, 0.15, 2, 0, false, -1, 0, 0, 0),
+        new Skill(2, "t3", CharacterClass.Thief, 3, 0, 1.0, true, true, 3, 0.2, 3, 0, false, -1, 0, 0, 0)
     };
     public static List<Skill> clericSkills = new List<Skill>
     {
-        new Skill(0, "c1", CharacterClass.Cleric, 0, 0, 0.5, true, false, -1, false, -1),
-        new Skill(1, "c2", CharacterClass.Cleric, 2, 0, 0.75, false, false, -1, false, -1),
-        new Skill(2, "c3", CharacterClass.Cleric, 3, 0, 1.0, false, false, -1, false, -1)
+        new Skill(0, "c1", CharacterClass.Cleric, 0, 0, 0.5, true, false, -1, 0, 0, 0, true, 1, 0.1, 2, 0),
+        new Skill(1, "c2", CharacterClass.Cleric, 2, 0, 0.75, false, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(2, "c3", CharacterClass.Cleric, 3, 0, 1.0, false, false, -1, 0, 0, 0, false, -1, 0, 0, 0)
     };
 
     public static List<List<Skill>> ListofSkillLists = new List<List<Skill>> {
@@ -153,13 +183,4 @@ public static class CharacterData
 
     public static Dictionary<int, List<Skill>> SkillsByClass = new Dictionary<int, List<Skill>>();
 
-    /*static CharacterData() //create a list to store active skills based on character ID
-    {
-        SkillsByClass.Add(CharacterClass.Warrior, warriorSkills);
-        SkillsByClass.Add(CharacterClass.Knight, knightSkills);
-        SkillsByClass.Add(CharacterClass.Ranger, rangerSkills);
-        SkillsByClass.Add(CharacterClass.Mage, mageSkills);
-        SkillsByClass.Add(CharacterClass.Thief, thiefSkills);
-        SkillsByClass.Add(CharacterClass.Cleric, clericSkills);
-    }*/
 }

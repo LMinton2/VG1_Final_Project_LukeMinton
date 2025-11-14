@@ -115,14 +115,29 @@ public class GuildMenuController : MonoBehaviour
         }
         else
         {
-            var movingChar = CharacterData.storage[selectedIndex];
-            CharacterData.storage.RemoveAt(selectedIndex);
-            CharacterData.party.Add(movingChar);
-            UpdateIndexParty();
-            UpdateIndexStorage();
+            if (CharacterData.party.Count < 4)
+            {
+                var movingChar = CharacterData.storage[selectedIndex];
+                CharacterData.storage.RemoveAt(selectedIndex);
+                CharacterData.party.Add(movingChar);
+                UpdateIndexParty();
+                UpdateIndexStorage();
+            }
+            else
+            {
+                return;
+            }
         }
         PartyScroll.GetComponent<PartyViewport>().FillCharactersParty();
         StorageScroll.GetComponent<StorageViewport>().FillCharactersStorage();
         selectedIndex = -1;
+    }
+
+    private void Update()
+    {
+        if (Input.GetKey(KeyCode.Escape))
+        {
+            this.Hide();
+        }
     }
 }

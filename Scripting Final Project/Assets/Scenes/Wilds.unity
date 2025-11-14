@@ -451,7 +451,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 70c658896b44670448a7104781010a1f, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  speed: 50
+  speed: 75
 --- !u!50 &524220285
 Rigidbody2D:
   serializedVersion: 4
