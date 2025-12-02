@@ -113,6 +113,8 @@ public struct Skill
 //declare skills based on party class here
 public static class CharacterData
 {
+    public static Character activeCharacter;
+
     public static bool boss1 = false;
     public static bool boss2 = false;
     public static bool boss3 = false;
@@ -182,5 +184,32 @@ public static class CharacterData
     //this would allow me to add special methods to it, controlling itself
 
     public static Dictionary<int, List<Skill>> SkillsByClass = new Dictionary<int, List<Skill>>();
+
+    public static Dictionary<string, string> SkillDescriptions = new Dictionary<string, string>()
+    {
+        { "w1", "w1 description" },
+        { "w2", "w2 description" },
+        { "w3", "w3 description" },
+
+        { "k1", "k1 description" },
+        { "k2", "k2 description" },
+        { "k3", "k3 description" },
+
+        { "r1", "r1 description" },
+        { "r2", "r2 description" },
+        { "r3", "r3 description" },
+
+        { "m1", "m1 description" },
+        { "m2", "m2 description" },
+        { "m3", "m3 description" },
+
+        { "t1", "t1 description" },
+        { "t2", "t2 description" },
+        { "t3", "t3 description" },
+
+        { "c1", "c1 description" },
+        { "c2", "c2 description" },
+        { "c3", "c3 description" },
+    };
 
 }

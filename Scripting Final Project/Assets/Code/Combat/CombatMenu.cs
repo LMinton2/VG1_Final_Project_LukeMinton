@@ -34,6 +34,7 @@ public class CombatMenu : MonoBehaviour
     public List<Character> combat = new List<Character>();
 
     public Character actor;
+    public int actorID;
 
     public uint seed;
     public Unity.Mathematics.Random rng;
@@ -358,6 +359,7 @@ public class CombatMenu : MonoBehaviour
             for (int i = 0; i < combat.Count; i++)
             {
                 actor = combat[i];
+                CharacterData.activeCharacter = actor;
                 if (!actor.alive) continue;
 
                 // ----- PLAYER TURN -----
@@ -457,7 +459,10 @@ public class CombatMenu : MonoBehaviour
 
     public void Return()
     {
-        CharacterData.boss1 = true;
+        if (!Benj.alive)
+        {
+            CharacterData.boss1 = true;
+        }
         CharacterData.charactersAvailable = 3;
 
         List<Character> dead = new List<Character>();

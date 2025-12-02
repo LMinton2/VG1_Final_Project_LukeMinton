@@ -42,6 +42,16 @@ public class WildsMenuController : MonoBehaviour
         SceneManager.LoadScene("Wilds");
     }
 
+    public void Boss2()
+    {
+        SceneManager.LoadScene("Wilds2");
+    }
+
+    public void Boss3()
+    {
+        SceneManager.LoadScene("Wilds3");
+    }
+
     void Update()
     {
         if (Input.GetKey(KeyCode.Escape))
