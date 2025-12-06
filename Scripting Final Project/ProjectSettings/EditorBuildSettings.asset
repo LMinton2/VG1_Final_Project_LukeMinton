@@ -26,4 +26,10 @@ EditorBuildSettings:
   - enabled: 1
     path: Assets/Scenes/Combat3.unity
     guid: ae9174677d7aa79479e4ce682b18e034
+  - enabled: 1
+    path: Assets/Scenes/Wilds2.unity
+    guid: 87d8ff1d596b8604faa53f9c7b34d3e3
+  - enabled: 1
+    path: Assets/Scenes/Wilds3.unity
+    guid: 2d49a51425c9f7141b610cfcab6a379f
   m_configObjects: {}

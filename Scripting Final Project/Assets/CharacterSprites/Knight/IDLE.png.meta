@@ -115,10 +115,10 @@ TextureImporter:
         serializedVersion: 2
         x: 36
         y: 23
-        width: 24
-        height: 35
-      alignment: 0
-      pivot: {x: 0.5, y: 0.5}
+        width: 52
+        height: 34
+      alignment: 9
+      pivot: {x: 0.28846154, y: 0.5147059}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -136,10 +136,10 @@ TextureImporter:
         serializedVersion: 2
         x: 128
         y: 23
-        width: 27
+        width: 52
         height: 34
       alignment: 9
-      pivot: {x: 0.56, y: 0.5147059}
+      pivot: {x: 0.28846154, y: 0.5147059}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -157,10 +157,10 @@ TextureImporter:
         serializedVersion: 2
         x: 222
         y: 23
-        width: 29
-        height: 33
+        width: 52
+        height: 34
       alignment: 9
-      pivot: {x: 0.62, y: 0.530303}
+      pivot: {x: 0.28846154, y: 0.5147059}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -178,10 +178,10 @@ TextureImporter:
         serializedVersion: 2
         x: 317
         y: 23
-        width: 30
-        height: 32
+        width: 52
+        height: 34
       alignment: 9
-      pivot: {x: 0.64, y: 0.546875}
+      pivot: {x: 0.28846154, y: 0.5147059}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -199,10 +199,10 @@ TextureImporter:
         serializedVersion: 2
         x: 415
         y: 23
-        width: 28
-        height: 32
+        width: 52
+        height: 34
       alignment: 9
-      pivot: {x: 0.62, y: 0.546875}
+      pivot: {x: 0.28846154, y: 0.5147059}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -220,10 +220,10 @@ TextureImporter:
         serializedVersion: 2
         x: 513
         y: 23
-        width: 26
-        height: 33
+        width: 52
+        height: 34
       alignment: 9
-      pivot: {x: 0.58, y: 0.530303}
+      pivot: {x: 0.28846154, y: 0.5147059}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -240,11 +240,11 @@ TextureImporter:
       rect:
         serializedVersion: 2
         x: 613
-        y: 23
-        width: 22
+        y: 22
+        width: 52
         height: 34
       alignment: 9
-      pivot: {x: 0.52, y: 0.5147059}
+      pivot: {x: 0.28846154, y: 0.5147059}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []

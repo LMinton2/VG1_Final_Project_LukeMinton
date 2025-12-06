@@ -141,75 +141,72 @@ public static class CharacterData
 
     public static List<Skill> warriorSkills = new List<Skill>
     {
-        new Skill(0, "w1", CharacterClass.Warrior, 0, 0, 0.5, true, true, 0, 35, 0, 0, false, -1, 0, 0, 0),
-        new Skill(1, "w2", CharacterClass.Warrior, 2, 0, 0.75, true, true, 0, 50, 0, 0, false, -1, 0, 0, 0),
-        new Skill(2, "w3", CharacterClass.Warrior, 3, 0, 1.0, true, true, 0, 70, 0, 0, false, -1, 0, 0, 0)
+        new Skill(0, "Slice", CharacterClass.Warrior, 0, 0, 0.5, true, true, 0, 35, 0, 0, false, -1, 0, 0, 0),
+        new Skill(1, "Rend", CharacterClass.Warrior, 2, 0, 0.75, true, true, 0, 50, 0, 0, false, -1, 0, 0, 0),
+        new Skill(2, "Cleave", CharacterClass.Warrior, 3, 0, 1.0, true, true, 0, 70, 0, 0, false, -1, 0, 0, 0)
     };
     public static List<Skill> knightSkills = new List<Skill>
     {
-        new Skill(0, "k1", CharacterClass.Knight, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
-        new Skill(1, "k2", CharacterClass.Knight, 2, 0, 0.75, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
-        new Skill(2, "k3", CharacterClass.Knight, 4, 0, 1.0, true, true, 0, 25, 0, 0, false, -1, 0, 0, 0)
+        new Skill(0, "Swing", CharacterClass.Knight, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(1, "Bash", CharacterClass.Knight, 2, 0, 0.75, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(2, "Bolster", CharacterClass.Knight, 4, 0, 1.0, true, true, 0, 25, 0, 0, false, -1, 0, 0, 0)
     };
     public static List<Skill> rangerSkills = new List<Skill>
     {
-        new Skill(0, "r1", CharacterClass.Ranger, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
-        new Skill(1, "r2", CharacterClass.Ranger, 3, 0, 0.75, true, false, -1, 0, 0, 0, true, 3, 0.25, 2, 0),
-        new Skill(2, "r3", CharacterClass.Ranger, 5, 0, 1.0, true, false, -1, 0, 0, 0, true, 2, 0.5, 3, 0)
+        new Skill(0, "Snipe", CharacterClass.Ranger, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(1, "Binding Shot", CharacterClass.Ranger, 3, 0, 0.75, true, false, -1, 0, 0, 0, true, 3, 0.25, 2, 0),
+        new Skill(2, "Discombobulate", CharacterClass.Ranger, 5, 0, 1.0, true, false, -1, 0, 0, 0, true, 2, 0.5, 3, 0)
     };
     public static List<Skill> mageSkills = new List<Skill>
     {
-        new Skill(0, "m1", CharacterClass.Mage, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
-        new Skill(1, "m2", CharacterClass.Mage, 2, 0, 0.75, true, false, -1, 0, 0, 0, true, 1, 0.25, 2, 0),
-        new Skill(2, "m3", CharacterClass.Mage, 4, 0, 1.0, true, true, 1, 0.5, 3, 0, false, -1, 0, 0, 0)
+        new Skill(0, "Spark Bolt", CharacterClass.Mage, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(1, "Magic Missile", CharacterClass.Mage, 2, 0, 0.75, true, false, -1, 0, 0, 0, true, 1, 0.25, 2, 0),
+        new Skill(2, "Arcane Storm", CharacterClass.Mage, 4, 0, 1.0, true, true, 1, 0.5, 3, 0, false, -1, 0, 0, 0)
     };
     public static List<Skill> thiefSkills = new List<Skill>
     {
-        new Skill(0, "t1", CharacterClass.Thief, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
-        new Skill(1, "t2", CharacterClass.Thief, 2, 0, 0.75, true, true, 4, 0.15, 2, 0, false, -1, 0, 0, 0),
-        new Skill(2, "t3", CharacterClass.Thief, 3, 0, 1.0, true, true, 3, 0.2, 3, 0, false, -1, 0, 0, 0)
+        new Skill(0, "Stab", CharacterClass.Thief, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(1, "Vital Strike", CharacterClass.Thief, 2, 0, 0.75, true, true, 4, 0.15, 2, 0, false, -1, 0, 0, 0),
+        new Skill(2, "Shadow Blade", CharacterClass.Thief, 3, 0, 1.0, true, true, 3, 0.2, 3, 0, false, -1, 0, 0, 0)
     };
     public static List<Skill> clericSkills = new List<Skill>
     {
-        new Skill(0, "c1", CharacterClass.Cleric, 0, 0, 0.5, true, false, -1, 0, 0, 0, true, 1, 0.1, 2, 0),
-        new Skill(1, "c2", CharacterClass.Cleric, 2, 0, 0.75, false, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
-        new Skill(2, "c3", CharacterClass.Cleric, 3, 0, 1.0, false, false, -1, 0, 0, 0, false, -1, 0, 0, 0)
+        new Skill(0, "Smite", CharacterClass.Cleric, 0, 0, 0.5, true, false, -1, 0, 0, 0, true, 1, 0.1, 2, 0),
+        new Skill(1, "Redemption", CharacterClass.Cleric, 2, 0, 0.75, false, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(2, "Divine Intervention", CharacterClass.Cleric, 3, 0, 1.0, false, false, -1, 0, 0, 0, false, -1, 0, 0, 0)
     };
 
     public static List<List<Skill>> ListofSkillLists = new List<List<Skill>> {
         warriorSkills, knightSkills, rangerSkills, mageSkills, thiefSkills, clericSkills
     };
-    //ask about how to give skills different attributes
-    //maybe make structs?
-    //this would allow me to add special methods to it, controlling itself
 
     public static Dictionary<int, List<Skill>> SkillsByClass = new Dictionary<int, List<Skill>>();
 
     public static Dictionary<string, string> SkillDescriptions = new Dictionary<string, string>()
     {
-        { "w1", "w1 description" },
-        { "w2", "w2 description" },
-        { "w3", "w3 description" },
+        { "Slice", "Attacks with a sharpened blade, healing for a small amount" },
+        { "Rend", "Strikes the target, restoring a moderate amount of health" },
+        { "Cleave", "Swings blade visciously, restoring a large amount of health" },
 
-        { "k1", "k1 description" },
-        { "k2", "k2 description" },
-        { "k3", "k3 description" },
+        { "Swing", "Strikes with a sword" },
+        { "Bash", "Performs a more powerful strike" },
+        { "Bolster", "Attacks the oponent while recovering some health" },
 
-        { "r1", "r1 description" },
-        { "r2", "r2 description" },
-        { "r3", "r3 description" },
+        { "Snipe", "Fires an arrow at the target" },
+        { "Binding Shot", "Aims with great precision, decreasing the target's ability to dodge" },
+        { "Discombobulate", "Strikes a decisive blow, confusing the target and decreasing its accuracy" },
 
-        { "m1", "m1 description" },
-        { "m2", "m2 description" },
-        { "m3", "m3 description" },
+        { "Spark Bolt", "Fires off a stream of mana at the target" },
+        { "Magic Missile", "Strikes the oponent with a powerful spell, decreasing its attack" },
+        { "Arcane Storm", "Unleashes a wave of arcane energy, increasing the user's attack" },
 
-        { "t1", "t1 description" },
-        { "t2", "t2 description" },
-        { "t3", "t3 description" },
+        { "Stab", "Stabs the enemy with a razor-sharp blade" },
+        { "Vital Strike", "Strikes the oponent with great precision, increasing the user's critical chance" },
+        { "Shadow Blade", "Embraces the shadows to attack the opponent, increasing dodge chance" },
 
-        { "c1", "c1 description" },
-        { "c2", "c2 description" },
-        { "c3", "c3 description" },
+        { "Smite", "Attacks the foe with holy energy, decreasing its attack" },
+        { "Redemption", "Calls upon divine power to heal an ally for a moderate amount" },
+        { "Divine Intervention", "Channels the power of the Goddess to heal an ally for a large amount" },
     };
 
 }

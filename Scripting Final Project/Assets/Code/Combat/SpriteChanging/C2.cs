@@ -22,34 +22,52 @@ public class C2 : MonoBehaviour
             case CharacterClass.Warrior:
                 button.image.sprite = wSprite;
                 button.image.SetNativeSize();
+                button.image.raycastPadding = new Vector4(100, 0, 200, 50);
+                button.GetComponent<RectTransform>().anchoredPosition = new Vector2(-170, 240);
                 animator.SetInteger("Class", 0);
                 break;
             case CharacterClass.Knight:
                 button.image.sprite = kSprite;
                 button.image.SetNativeSize();
+                button.image.raycastPadding = new Vector4(0, 0, 150, 0);
+                button.GetComponent<RectTransform>().anchoredPosition = new Vector2(-140, 240);
                 animator.SetInteger("Class", 1);
                 break;
             case CharacterClass.Ranger:
                 button.image.sprite = rSprite;
                 button.image.SetNativeSize();
+                button.image.raycastPadding = new Vector4(600, 0, 620, 400);
+                button.GetComponent<RectTransform>().anchoredPosition = new Vector2(-215, 240);
                 animator.SetInteger("Class", 2);
                 break;
             case CharacterClass.Mage:
                 button.image.sprite = mSprite;
                 button.image.SetNativeSize();
+                button.image.raycastPadding = new Vector4(0, 0, 200, 70);
+                button.GetComponent<RectTransform>().anchoredPosition = new Vector2(-90, 240);
                 animator.SetInteger("Class", 3);
                 break;
             case CharacterClass.Thief:
                 button.image.sprite = tSprite;
                 button.image.SetNativeSize();
+                button.image.raycastPadding = new Vector4(600, 0, 620, 400);
+                button.GetComponent<RectTransform>().anchoredPosition = new Vector2(-215, 240);
                 animator.SetInteger("Class", 4);
                 break;
             case CharacterClass.Cleric:
                 button.image.sprite = cSprite;
                 button.image.SetNativeSize();
+                button.image.raycastPadding = new Vector4(0, 0, 150, 70);
+                button.GetComponent<RectTransform>().anchoredPosition = new Vector2(-140, 240);
                 animator.SetInteger("Class", 5);
                 break;
         }
         Debug.Log("Class parameter at runtime: " + animator.GetInteger("Class"));
+    }
+
+    public void AttackAnim()
+    {
+        animator.SetTrigger("Attack");
+        button.image.SetNativeSize();
     }
 }

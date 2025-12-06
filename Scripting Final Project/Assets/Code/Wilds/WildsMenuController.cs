@@ -16,8 +16,9 @@ public class WildsMenuController : MonoBehaviour
     void Awake()
     {
         instance = this;
-        boss2.interactable = false;
-        boss3.interactable = false;
+        boss2.interactable = CharacterData.boss1;
+        boss3.interactable = CharacterData.boss2;
+
         Hide();
     }
 
@@ -25,9 +26,6 @@ public class WildsMenuController : MonoBehaviour
     {
         gameObject.SetActive(true);
         Player.gameObject.GetComponent<PlayerController>().enabled = false;
-
-        boss2.interactable = CharacterData.boss2;
-        boss3.interactable= CharacterData.boss3;
 
     }
 

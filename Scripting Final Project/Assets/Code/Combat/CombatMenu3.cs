@@ -6,7 +6,7 @@ using Unity.Mathematics;
 using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
-//using UnityEngine.UIElements;
+
 
 public class CombatMenu3 : MonoBehaviour
 {
@@ -20,6 +20,23 @@ public class CombatMenu3 : MonoBehaviour
     public Button Player3;
     public Button Player4;
     public Button Enemy;
+
+    public GameObject HB;
+    public GameObject HB2;
+    public GameObject HB3;
+    public GameObject HB4;
+
+    public Image Health;
+    public Image Health2;
+    public Image Health3;
+    public Image Health4;
+    public Image BenjHealth;
+
+    public GameObject Arrow;
+    public GameObject Arrow2;
+    public GameObject Arrow3;
+    public GameObject Arrow4;
+    public GameObject ArrowBenj;
 
     public Button Skill1;
     public Button Skill2;
@@ -54,9 +71,13 @@ public class CombatMenu3 : MonoBehaviour
 
         EndMenu.SetActive(false);
         Player.gameObject.SetActive(false);
+        HB.gameObject.SetActive(false);
         Player2.gameObject.SetActive(false);
+        HB2.gameObject.SetActive(false);
         Player3.gameObject.SetActive(false);
+        HB3.gameObject.SetActive(false);
         Player4.gameObject.SetActive(false);
+        HB4.gameObject.SetActive(false);
 
         turn = false;
         skillAccessible = false;
@@ -84,10 +105,26 @@ public class CombatMenu3 : MonoBehaviour
 
         combat.Add(Benj);
 
-        if (CharacterData.party.Count > 0) Player.gameObject.SetActive(true);
-        if (CharacterData.party.Count > 1) Player2.gameObject.SetActive(true);
-        if (CharacterData.party.Count > 2) Player3.gameObject.SetActive(true);
-        if (CharacterData.party.Count > 3) Player4.gameObject.SetActive(true);
+        if (CharacterData.party.Count > 0)
+        {
+            Player.gameObject.SetActive(true);
+            HB.gameObject.SetActive(true);
+        }
+        if (CharacterData.party.Count > 1)
+        {
+            Player2.gameObject.SetActive(true);
+            HB2.gameObject.SetActive(true);
+        }
+        if (CharacterData.party.Count > 2)
+        {
+            Player3.gameObject.SetActive(true);
+            HB3.gameObject.SetActive(true);
+        }
+        if (CharacterData.party.Count > 3)
+        {
+            Player4.gameObject.SetActive(true);
+            HB4.gameObject.SetActive(true);
+        }
 
         // Scale stats based on level
         for (int i = 0; i < combat.Count; i++)
@@ -101,6 +138,7 @@ public class CombatMenu3 : MonoBehaviour
 
     public void FillData(Character actor)
     {
+        UpdateHealth();
         if (actor.characterclass != CharacterClass.Enemy)
         {
             CharacterStats.text =
@@ -118,6 +156,7 @@ public class CombatMenu3 : MonoBehaviour
 
     public void FillDataEnemy()
     {
+        UpdateHealth();
         EnemyStats.text =
             Benj.name
             + "\n " + Benj.characterclass.ToString()
@@ -130,6 +169,46 @@ public class CombatMenu3 : MonoBehaviour
             + "\n Speed: " + Benj.speed.ToString();
     }
 
+    public void UpdateHealth()
+    {
+        for (int i = 0; i < combat.Count; i++)
+        {
+            if (CharacterData.party.Count > 0)
+            {
+                if (combat[i].id == CharacterData.party[0].id)
+                {
+                    Health.fillAmount = (float)(combat[i].health / (CharacterData.party[0].health * (100 + ((CharacterData.party[0].level - 1) * 10))));
+                }
+            }
+            if (CharacterData.party.Count > 1)
+            {
+                if (combat[i].id == CharacterData.party[1].id)
+                {
+                    Health2.fillAmount = (float)(combat[i].health / (CharacterData.party[1].health * (100 + ((CharacterData.party[1].level - 1) * 10))));
+                }
+            }
+            if (CharacterData.party.Count > 2)
+            {
+                if (combat[i].id == CharacterData.party[2].id)
+                {
+                    Health3.fillAmount = (float)(combat[i].health / (CharacterData.party[2].health * (100 + ((CharacterData.party[2].level - 1) * 10))));
+                }
+            }
+            if (CharacterData.party.Count > 3)
+            {
+                if (combat[i].id == CharacterData.party[3].id)
+                {
+                    Health4.fillAmount = (float)(combat[i].health / (CharacterData.party[3].health * (100 + ((CharacterData.party[3].level - 1) * 10))));
+                }
+            }
+
+            if (combat[i].id == Benj.id)
+            {
+                BenjHealth.fillAmount = (float)(Benj.health / 2500);
+            }
+        }
+    }
+
     public void SetActiveSkill1() { if (skillAccessible) { activeSkill = 0; UpdateTargetButtons(); } }
     public void SetActiveSkill2() { if (skillAccessible && CharacterData.SkillsByClass[actor.id][1].cooldownCounter == 0) { activeSkill = 1; UpdateTargetButtons(); } }
     public void SetActiveSkill3() { if (skillAccessible && CharacterData.SkillsByClass[actor.id][2].cooldownCounter == 0) { activeSkill = 2; UpdateTargetButtons(); } }
@@ -137,15 +216,40 @@ public class CombatMenu3 : MonoBehaviour
     public void UpdateTargetButtons()
     {
         Enemy.interactable = Player.interactable = Player2.interactable = Player3.interactable = Player4.interactable = false;
+        Arrow.SetActive(false);
+        Arrow2.SetActive(false);
+        Arrow3.SetActive(false);
+        Arrow4.SetActive(false);
+        ArrowBenj.SetActive(false);
 
         Skill currentSkill = CharacterData.SkillsByClass[actor.id][activeSkill];
-        if (currentSkill.targetEnemy) Enemy.interactable = true;
+        if (currentSkill.targetEnemy)
+        {
+            Enemy.interactable = true;
+            ArrowBenj.SetActive(true);
+        }
         else
         {
-            if (Player.gameObject.activeSelf) Player.interactable = true;
-            if (Player2.gameObject.activeSelf) Player2.interactable = true;
-            if (Player3.gameObject.activeSelf) Player3.interactable = true;
-            if (Player4.gameObject.activeSelf) Player4.interactable = true;
+            if (Player.gameObject.activeSelf)
+            {
+                Player.interactable = true;
+                Arrow.SetActive(true);
+            }
+            if (Player2.gameObject.activeSelf)
+            {
+                Player2.interactable = true;
+                Arrow2.SetActive(true);
+            }
+            if (Player3.gameObject.activeSelf)
+            {
+                Player3.interactable = true;
+                Arrow3.SetActive(true);
+            }
+            if (Player4.gameObject.activeSelf)
+            {
+                Player4.interactable = true;
+                Arrow4.SetActive(true);
+            }
         }
     }
 
@@ -242,9 +346,32 @@ public class CombatMenu3 : MonoBehaviour
         }
 
         Enemy.interactable = Player.interactable = Player2.interactable = Player3.interactable = Player4.interactable = false;
+        Arrow.SetActive(false);
+        Arrow2.SetActive(false);
+        Arrow3.SetActive(false);
+        Arrow4.SetActive(false);
+        ArrowBenj.SetActive(false);
 
         FillData(actor);
         FillDataEnemy();
+
+        if (actor.id == CharacterData.party[0].id)
+        {
+            Player.GetComponent<C1>().AttackAnim();
+        }
+        else if (actor.id == CharacterData.party[1].id)
+        {
+            Player2.GetComponent<C2>().AttackAnim();
+        }
+        else if (actor.id == CharacterData.party[2].id)
+        {
+            Player3.GetComponent<C3>().AttackAnim();
+        }
+        else if (actor.id == CharacterData.party[3].id)
+        {
+            Player4.GetComponent<C4>().AttackAnim();
+        }
+
 
         turn = true;
     }

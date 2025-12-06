@@ -115,10 +115,10 @@ TextureImporter:
         serializedVersion: 2
         x: 82
         y: 49
-        width: 57
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 139
+        height: 108
+      alignment: 9
+      pivot: {x: 0.20503597, y: 0.39814815}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -136,10 +136,10 @@ TextureImporter:
         serializedVersion: 2
         x: 313
         y: 49
-        width: 57
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 139
+        height: 108
+      alignment: 9
+      pivot: {x: 0.20503597, y: 0.39814815}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -157,10 +157,10 @@ TextureImporter:
         serializedVersion: 2
         x: 544
         y: 49
-        width: 57
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 139
+        height: 108
+      alignment: 9
+      pivot: {x: 0.20503597, y: 0.39814815}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -178,10 +178,10 @@ TextureImporter:
         serializedVersion: 2
         x: 775
         y: 49
-        width: 57
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 139
+        height: 108
+      alignment: 9
+      pivot: {x: 0.20503597, y: 0.39814815}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -199,10 +199,10 @@ TextureImporter:
         serializedVersion: 2
         x: 1006
         y: 49
-        width: 57
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 139
+        height: 108
+      alignment: 9
+      pivot: {x: 0.20503597, y: 0.39814815}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
@@ -220,10 +220,10 @@ TextureImporter:
         serializedVersion: 2
         x: 1237
         y: 49
-        width: 57
-        height: 86
-      alignment: 0
-      pivot: {x: 0, y: 0}
+        width: 139
+        height: 108
+      alignment: 9
+      pivot: {x: 0.20503597, y: 0.39814815}
       border: {x: 0, y: 0, z: 0, w: 0}
       outline: []
       physicsShape: []
