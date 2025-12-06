@@ -24,10 +24,40 @@ public class TooltipSystem : MonoBehaviour
 
     public void Show(int skillID)
     {
-        instance.tooltipController.gameObject.SetActive(true);
-        header.text = CharacterData.SkillsByClass[CharacterData.activeCharacter.id][skillID].name;
-        content.text = CharacterData.SkillDescriptions[CharacterData.SkillsByClass[CharacterData.activeCharacter.id][skillID].name];
+        if (skillID < 0)
+        {
+            Hide();
+            return;
+        }
+
+        try
+        {
+            instance.tooltipController.gameObject.SetActive(true);
+
+            var charID = CharacterData.activeCharacter.id;
+
+            if (!CharacterData.SkillsByClass.ContainsKey(charID) ||
+                skillID >= CharacterData.SkillsByClass[charID].Count)
+            {
+                Hide();
+                return;
+            }
+
+            var skill = CharacterData.SkillsByClass[charID][skillID];
+
+            header.text = skill.name;
+
+            if (CharacterData.SkillDescriptions.ContainsKey(skill.name))
+                content.text = CharacterData.SkillDescriptions[skill.name];
+            else
+                content.text = "";
+        }
+        catch (System.Exception e)
+        {
+            Debug.LogException(e);
+        }
     }
+
 
     public void Hide()
     {

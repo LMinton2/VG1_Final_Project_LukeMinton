@@ -103,8 +103,6 @@ public class CombatMenu : MonoBehaviour
             combat.Add(CharacterData.party[i]);
         }
 
-        combat.Add(Benj);
-
         if (CharacterData.party.Count > 0)
         {
             Player.gameObject.SetActive(true);
@@ -134,6 +132,8 @@ public class CombatMenu : MonoBehaviour
             temp.health *= (100 + ((temp.level - 1) * 10));
             combat[i] = temp;
         }
+
+        combat.Add(Benj);
     }
 
     public void FillData(Character actor)

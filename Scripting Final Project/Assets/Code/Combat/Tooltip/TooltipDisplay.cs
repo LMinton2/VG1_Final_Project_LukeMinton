@@ -10,7 +10,14 @@ public class TooltipDisplay : MonoBehaviour, IPointerEnterHandler, IPointerExitH
     IEnumerator ShowTimer()
     {
         yield return new WaitForSeconds(1.0f);
-        tooltipSystem.Show(skillID);
+        try 
+        {     
+            tooltipSystem.Show(skillID);
+        } 
+        catch (System.Exception e)
+        {
+            Debug.LogException(e);
+        }
     }
     public void OnPointerEnter(PointerEventData eventData)
     {

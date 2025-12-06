@@ -15,7 +15,7 @@ public class C4 : MonoBehaviour
     public Button button;
     public Animator animator;
 
-    void Awake()
+    void OnEnable()
     {
         switch (CharacterData.party[3].characterclass)
         {
@@ -64,6 +64,12 @@ public class C4 : MonoBehaviour
         }
         Debug.Log("Class parameter at runtime: " + animator.GetInteger("Class"));
     }
+
+    private void Start()
+    {
+        button.image.SetNativeSize();
+    }
+
 
     public void AttackAnim()
     {
