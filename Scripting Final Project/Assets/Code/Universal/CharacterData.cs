@@ -149,7 +149,7 @@ public static class CharacterData
     {
         new Skill(0, "Swing", CharacterClass.Knight, 0, 0, 0.5, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
         new Skill(1, "Bash", CharacterClass.Knight, 2, 0, 0.75, true, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
-        new Skill(2, "Bolster", CharacterClass.Knight, 4, 0, 1.0, true, true, 0, 25, 0, 0, false, -1, 0, 0, 0)
+        new Skill(2, "Bolster", CharacterClass.Knight, 4, 0, 1.0, true, true, 0, 40, 0, 0, false, -1, 0, 0, 0)
     };
     public static List<Skill> rangerSkills = new List<Skill>
     {
@@ -172,8 +172,8 @@ public static class CharacterData
     public static List<Skill> clericSkills = new List<Skill>
     {
         new Skill(0, "Smite", CharacterClass.Cleric, 0, 0, 0.5, true, false, -1, 0, 0, 0, true, 1, 0.1, 2, 0),
-        new Skill(1, "Redemption", CharacterClass.Cleric, 2, 0, 0.75, false, false, -1, 0, 0, 0, false, -1, 0, 0, 0),
-        new Skill(2, "Divine Intervention", CharacterClass.Cleric, 3, 0, 1.0, false, false, -1, 0, 0, 0, false, -1, 0, 0, 0)
+        new Skill(1, "Redemption", CharacterClass.Cleric, 2, 0, 0.75, false, false, 0, 0, 0, 0, false, -1, 0, 0, 0),
+        new Skill(2, "Divine Intervention", CharacterClass.Cleric, 3, 0, 1.0, false, false, 0, 0, 0, 0, false, -1, 0, 0, 0)
     };
 
     public static List<List<Skill>> ListofSkillLists = new List<List<Skill>> {

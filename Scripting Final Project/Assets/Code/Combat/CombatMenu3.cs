@@ -78,6 +78,7 @@ public class CombatMenu3 : MonoBehaviour
     int activeSkill = -1;
 
     Character Benj = new Character(-1, 8, 1, "Rocky", CharacterClass.Enemy, 2, true, 3500, 200, 0.15, 0.15, 0.15, 100, 0, new List<ActiveBuff>(), new List<ActiveBuff>());
+    Dictionary<int, double> maxHealth = new Dictionary<int, double>();
 
     void Awake()
     {
@@ -149,6 +150,7 @@ public class CombatMenu3 : MonoBehaviour
             Character temp = combat[i];
             temp.attack *= (100 + ((temp.level - 1) * 10));
             temp.health *= (100 + ((temp.level - 1) * 10));
+            maxHealth.Add(temp.id, temp.health);
             combat[i] = temp;
         }
 
@@ -317,8 +319,8 @@ public class CombatMenu3 : MonoBehaviour
         {
             if (skill.statBuffed == 0)
             {
-                c.health += skill.buffAmount * (c.attack * c.level);
-                if (c.health > CharacterData.healthMult[(int)c.characterclass] * 100) c.health = CharacterData.healthMult[(int)c.characterclass] * 100;
+                c.health += skill.buffAmount * (c.attack / 100);
+                if (c.health > maxHealth[c.id]) c.health = maxHealth[c.id];
             }
             else
             {
@@ -388,7 +390,7 @@ public class CombatMenu3 : MonoBehaviour
                     {
                         double heal = skill.damageMult * actor.attack;
                         target.health += heal;
-                        if (target.health > CharacterData.healthMult[(int)target.characterclass] * 100) target.health = CharacterData.healthMult[(int)target.characterclass] * 100;
+                        if (target.health > maxHealth[target.id]) target.health = maxHealth[target.id];
                         combat[i] = target;
                     }
                 }
