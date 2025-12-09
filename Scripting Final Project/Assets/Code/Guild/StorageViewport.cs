@@ -77,7 +77,7 @@ public class StorageViewport : MonoBehaviour
                 + "\n Level: " + CharacterData.storage[i].level.ToString()
                 + "\n Health: " + CharacterData.storage[i].health.ToString()
                 + "\n Attack: " + CharacterData.storage[i].attack.ToString()
-                + "\n Accuracy: " + CharacterData.storage[i].accuracy.ToString()
+                + "\n Acc: " + CharacterData.storage[i].accuracy.ToString()
                 + "\n Crit: " + CharacterData.storage[i].crit.ToString()
                 + "\n Dodge: " + CharacterData.storage[i].dodge.ToString()
                 + "\n Speed: " + CharacterData.storage[i].speed.ToString();

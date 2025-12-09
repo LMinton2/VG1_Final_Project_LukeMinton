@@ -73,7 +73,7 @@ public class PartyViewport : MonoBehaviour
                 + "\n Level: " + CharacterData.party[i].level.ToString()
                 + "\n Health: " + CharacterData.party[i].health.ToString()
                 + "\n Attack: " + CharacterData.party[i].attack.ToString()
-                + "\n Accuracy: " + CharacterData.party[i].accuracy.ToString()
+                + "\n Acc: " + CharacterData.party[i].accuracy.ToString()
                 + "\n Crit: " + CharacterData.party[i].crit.ToString()
                 + "\n Dodge: " + CharacterData.party[i].dodge.ToString()
                 + "\n Speed: " + CharacterData.party[i].speed.ToString();

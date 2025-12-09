@@ -1017,8 +1017,8 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 0}
-        m_TargetAssemblyTypeName: CombatMenu, Assembly-CSharp
+      - m_Target: {fileID: 1409696958}
+        m_TargetAssemblyTypeName: CombatMenu2, Assembly-CSharp
         m_MethodName: TargetSelected
         m_Mode: 3
         m_Arguments:
@@ -2671,9 +2671,9 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0}
   m_AnchorMax: {x: 0.5, y: 0}
-  m_AnchoredPosition: {x: 67.82617, y: 2474.0872}
+  m_AnchoredPosition: {x: -1920, y: 0}
   m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 1.3234528, y: 9.129473}
+  m_Pivot: {x: 0, y: 0}
 --- !u!114 &1009696851
 MonoBehaviour:
   m_ObjectHideFlags: 0
