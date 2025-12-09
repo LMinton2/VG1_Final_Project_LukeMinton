@@ -7,6 +7,13 @@ using UnityEngine.UI;
 
 public class StorageViewport : MonoBehaviour
 {
+    public Sprite wSprite;
+    public Sprite kSprite;
+    public Sprite rSprite;
+    public Sprite mSprite;
+    public Sprite tSprite;
+    public Sprite cSprite;
+
     public RectTransform storageScroll;
     public GameObject characterHolder;
 
@@ -43,6 +50,29 @@ public class StorageViewport : MonoBehaviour
             holderCode.Party = false;
 
             newCharacterHolder.transform.GetChild(2).GetComponent<TextMeshProUGUI>().text = CharacterData.storage[i].name;
+
+            switch (CharacterData.storage[i].characterclass)
+            {
+                case CharacterClass.Warrior:
+                    newCharacterHolder.transform.GetChild(1).GetComponent<Image>().sprite = wSprite;
+                    break;
+                case CharacterClass.Knight:
+                    newCharacterHolder.transform.GetChild(1).GetComponent<Image>().sprite = kSprite;
+                    break;
+                case CharacterClass.Ranger:
+                    newCharacterHolder.transform.GetChild(1).GetComponent<Image>().sprite = rSprite;
+                    break;
+                case CharacterClass.Mage:
+                    newCharacterHolder.transform.GetChild(1).GetComponent<Image>().sprite = mSprite;
+                    break;
+                case CharacterClass.Thief:
+                    newCharacterHolder.transform.GetChild(1).GetComponent<Image>().sprite = tSprite;
+                    break;
+                case CharacterClass.Cleric:
+                    newCharacterHolder.transform.GetChild(1).GetComponent<Image>().sprite = cSprite;
+                    break;
+            }
+
             newCharacterHolder.transform.GetChild(0).GetComponent<TextMeshProUGUI>().text = CharacterData.storage[i].characterclass.ToString()
                 + "\n Level: " + CharacterData.storage[i].level.ToString()
                 + "\n Health: " + CharacterData.storage[i].health.ToString()

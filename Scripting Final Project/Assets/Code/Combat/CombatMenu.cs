@@ -42,6 +42,25 @@ public class CombatMenu : MonoBehaviour
     public Button Skill2;
     public Button Skill3;
 
+    public Sprite WarriorS1;
+    public Sprite WarriorS2;
+    public Sprite WarriorS3;
+    public Sprite KnightS1;
+    public Sprite KnightS2;
+    public Sprite KnightS3;
+    public Sprite RangerS1;
+    public Sprite RangerS2;
+    public Sprite RangerS3;
+    public Sprite MageS1;
+    public Sprite MageS2;
+    public Sprite MageS3;
+    public Sprite ThiefS1;
+    public Sprite ThiefS2;
+    public Sprite ThiefS3;
+    public Sprite ClericS1;
+    public Sprite ClericS2;
+    public Sprite ClericS3;
+
     public GameObject MainCombat;
     public GameObject EndMenu;
     public TextMeshProUGUI EndText;
@@ -58,7 +77,7 @@ public class CombatMenu : MonoBehaviour
 
     int activeSkill = -1;
 
-    Character Benj = new Character(-1, 8, 1, "BenjPress", CharacterClass.Enemy, 1, true, 2500, 100, 0.10, 0.10, 0.10, 95, 0, new List<ActiveBuff>(), new List<ActiveBuff>());
+    Character Benj = new Character(-1, 8, 1, "Rocky", CharacterClass.Enemy, 1, true, 2500, 100, 0.10, 0.10, 0.10, 95, 0, new List<ActiveBuff>(), new List<ActiveBuff>());
 
     void Awake()
     {
@@ -152,6 +171,44 @@ public class CombatMenu : MonoBehaviour
                 + "\n Dodge: " + (actor.dodge * 100).ToString() + "%"
                 + "\n Speed: " + actor.speed.ToString();
         }
+
+        if (actor.characterclass == CharacterClass.Warrior)
+        {
+            Skill1.image.sprite = WarriorS1;
+            Skill2.image.sprite = WarriorS2;
+            Skill3.image.sprite = WarriorS3;
+        }
+        if (actor.characterclass == CharacterClass.Knight)
+        {
+            Skill1.image.sprite = KnightS1;
+            Skill2.image.sprite = KnightS2;
+            Skill3.image.sprite = KnightS3;
+        }
+        if (actor.characterclass == CharacterClass.Mage)
+        {
+            Skill1.image.sprite = MageS1;
+            Skill2.image.sprite = MageS2;
+            Skill3.image.sprite = MageS3;
+        }
+        if (actor.characterclass == CharacterClass.Ranger)
+        {
+            Skill1.image.sprite = RangerS1;
+            Skill2.image.sprite = RangerS2;
+            Skill3.image.sprite = RangerS3;
+        }
+        if (actor.characterclass == CharacterClass.Thief)
+        {
+            Skill1.image.sprite = ThiefS1;
+            Skill2.image.sprite = ThiefS2;
+            Skill3.image.sprite = ThiefS3;
+        }
+        if (actor.characterclass == CharacterClass.Cleric)
+        {
+            Skill1.image.sprite = ClericS1;
+            Skill2.image.sprite = ClericS2;
+            Skill3.image.sprite = ClericS3;
+        }
+
     }
 
     public void FillDataEnemy()
@@ -369,7 +426,7 @@ public class CombatMenu : MonoBehaviour
         }
 
 
-        turn = true;
+            turn = true;
     }
 
     void IterateBuffCooldowns()
@@ -543,8 +600,8 @@ public class CombatMenu : MonoBehaviour
                                     corpse.alive = false;
                                     CharacterData.party[j] = corpse;
                                 }
-
-                            switch (targetIndex)
+                            int pos = combat[targetIndex].position;
+                            switch (pos)
                             {
                                 case 0: Player.gameObject.SetActive(false); break;
                                 case 1: Player2.gameObject.SetActive(false); break;
@@ -553,6 +610,7 @@ public class CombatMenu : MonoBehaviour
                             }
                         }
                         combat[targetIndex] = target;
+                        Enemy.GetComponent<E1>().AttackAnim();
                     }
 
                     IterateBuffCooldowns();

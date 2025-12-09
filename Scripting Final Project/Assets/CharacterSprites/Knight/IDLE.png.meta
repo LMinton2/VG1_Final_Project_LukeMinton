@@ -116,7 +116,7 @@ TextureImporter:
         x: 36
         y: 23
         width: 52
-        height: 34
+        height: 35
       alignment: 9
       pivot: {x: 0.28846154, y: 0.5147059}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -256,6 +256,27 @@ TextureImporter:
       indices: 
       edges: []
       weights: []
+    - serializedVersion: 2
+      name: IDLE_7
+      rect:
+        serializedVersion: 2
+        x: 37
+        y: 41
+        width: 20
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      outline: []
+      physicsShape: []
+      tessellationDetail: 0
+      bones: []
+      spriteID: aefd844a714bdc74aaf549d4811654d3
+      internalID: -1196977913
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
     outline: []
     physicsShape: []
     bones: []
@@ -274,6 +295,7 @@ TextureImporter:
       IDLE_4: 416758955
       IDLE_5: -526566787
       IDLE_6: 1170198363
+      IDLE_7: -1196977913
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

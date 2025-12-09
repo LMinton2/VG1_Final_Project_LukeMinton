@@ -842,7 +842,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 0.39215687}
+  m_Color: {r: 0.56078434, g: 0.56078434, b: 0.56078434, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -3409,6 +3409,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5778fc32abdea2a46a0c3ff3704af3ad, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  wSprite: {fileID: -666602500, guid: 321c23fac8557f1449837f858c1757aa, type: 3}
+  kSprite: {fileID: -1196977913, guid: df59c91da78f63b4a86201ca7e0a45b3, type: 3}
+  rSprite: {fileID: 1286353584, guid: ef63e4ddb99ad4244b16b7da5814a628, type: 3}
+  mSprite: {fileID: -531161532, guid: 28b00b67d747bb94bafeee98ae7597e5, type: 3}
+  tSprite: {fileID: 1722545161, guid: af7114c811074444e9f5e613a84ff223, type: 3}
+  cSprite: {fileID: 146670343, guid: e019103b82c59884b8d20965ade2d50b, type: 3}
   partyScroll: {fileID: 1697963037}
   characterHolder: {fileID: 7751757891856346811, guid: 26bdbcaea986a5c48ab8e13182349e37, type: 3}
 --- !u!1 &1741526514
@@ -3533,6 +3539,12 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9bcf2c897f78e0348833432462fd8d81, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+  wSprite: {fileID: -666602500, guid: 321c23fac8557f1449837f858c1757aa, type: 3}
+  kSprite: {fileID: -1196977913, guid: df59c91da78f63b4a86201ca7e0a45b3, type: 3}
+  rSprite: {fileID: 1286353584, guid: ef63e4ddb99ad4244b16b7da5814a628, type: 3}
+  mSprite: {fileID: -531161532, guid: 28b00b67d747bb94bafeee98ae7597e5, type: 3}
+  tSprite: {fileID: 1722545161, guid: af7114c811074444e9f5e613a84ff223, type: 3}
+  cSprite: {fileID: 146670343, guid: e019103b82c59884b8d20965ade2d50b, type: 3}
   storageScroll: {fileID: 1368903896}
   characterHolder: {fileID: 7751757891856346811, guid: 26bdbcaea986a5c48ab8e13182349e37, type: 3}
 --- !u!1 &1743511640
@@ -3982,6 +3994,90 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &2024202035
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2024202037}
+  - component: {fileID: 2024202036}
+  m_Layer: 0
+  m_Name: benj press
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!212 &2024202036
+SpriteRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2024202035}
+  m_Enabled: 1
+  m_CastShadows: 0
+  m_ReceiveShadows: 0
+  m_DynamicOccludee: 1
+  m_StaticShadowCaster: 0
+  m_MotionVectors: 1
+  m_LightProbeUsage: 1
+  m_ReflectionProbeUsage: 1
+  m_RayTracingMode: 0
+  m_RayTraceProcedural: 0
+  m_RenderingLayerMask: 1
+  m_RendererPriority: 0
+  m_Materials:
+  - {fileID: 10754, guid: 0000000000000000f000000000000000, type: 0}
+  m_StaticBatchInfo:
+    firstSubMesh: 0
+    subMeshCount: 0
+  m_StaticBatchRoot: {fileID: 0}
+  m_ProbeAnchor: {fileID: 0}
+  m_LightProbeVolumeOverride: {fileID: 0}
+  m_ScaleInLightmap: 1
+  m_ReceiveGI: 1
+  m_PreserveUVs: 0
+  m_IgnoreNormalsForChartDetection: 0
+  m_ImportantGI: 0
+  m_StitchLightmapSeams: 1
+  m_SelectedEditorRenderState: 0
+  m_MinimumChartSize: 4
+  m_AutoUVMaxDistance: 0.5
+  m_AutoUVMaxAngle: 89
+  m_LightmapParameters: {fileID: 0}
+  m_SortingLayerID: 0
+  m_SortingLayer: 0
+  m_SortingOrder: 0
+  m_Sprite: {fileID: 21300000, guid: 41353f678b1abb84eb8c8a00d9d68991, type: 3}
+  m_Color: {r: 1, g: 1, b: 1, a: 0.02745098}
+  m_FlipX: 0
+  m_FlipY: 0
+  m_DrawMode: 0
+  m_Size: {x: 12.42, y: 8.54}
+  m_AdaptiveModeThreshold: 0.5
+  m_SpriteTileMode: 0
+  m_WasSpriteAssigned: 1
+  m_MaskInteraction: 0
+  m_SpriteSortPoint: 0
+--- !u!4 &2024202037
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2024202035}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 2.68, y: 1.41, z: 0}
+  m_LocalScale: {x: 0.02623759, y: 0.12493299, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2095732107
 GameObject:
   m_ObjectHideFlags: 0
@@ -4131,3 +4227,4 @@ SceneRoots:
   - {fileID: 867868687}
   - {fileID: 1999767339}
   - {fileID: 106272400}
+  - {fileID: 2024202037}
